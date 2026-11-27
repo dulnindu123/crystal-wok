@@ -61,6 +61,11 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="bag-trigger magnetic" id="openBagBtn" aria-label="Open Order Bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="bag-label">Bag</span>
+          <span class="bag-count" id="bagCount">0</span>
+        </button>
         <a href="https://www.ubereats.com/lk/store/crystal-wok-colombo-08/8rgObPdqW0CdvBkffuT6Vw" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm magnetic">
           <span class="status-dot green"></span> Uber Eats
         </a>
@@ -222,6 +227,44 @@
       </div>
     </div>
 
+    <!-- QUICK ACTION HOSPITALITY BAR (High-Traffic Restaurant Utility Strip) -->
+    <section class="quick-bar" aria-label="Quick Restaurant Actions">
+      <div class="container quick-bar-grid">
+        <a href="#menu" class="quick-tile">
+          <span class="quick-icon">🥢</span>
+          <div>
+            <strong>Order Takeaway</strong>
+            <small>Ready in 15–20 mins · Live Wok</small>
+          </div>
+          <span class="quick-arrow">→</span>
+        </a>
+        <a href="https://www.ubereats.com/lk/store/crystal-wok-colombo-08/8rgObPdqW0CdvBkffuT6Vw" target="_blank" rel="noopener noreferrer" class="quick-tile">
+          <span class="quick-icon">🛵</span>
+          <div>
+            <strong>Uber Eats Delivery</strong>
+            <small>Hot across Colombo 08 &amp; beyond</small>
+          </div>
+          <span class="quick-arrow">↗</span>
+        </a>
+        <button type="button" class="quick-tile" data-open-reserve>
+          <span class="quick-icon">🪑</span>
+          <div>
+            <strong>Instant Table Booking</strong>
+            <small>Dine-in &amp; group feasts · 11 AM–11 PM</small>
+          </div>
+          <span class="quick-arrow">→</span>
+        </button>
+        <a href="#promotions" class="quick-tile highlight">
+          <span class="quick-icon">🔥</span>
+          <div>
+            <strong>Live Promotions</strong>
+            <small>Save up to 20% + All-You-Can-Eat</small>
+          </div>
+          <span class="quick-arrow">→</span>
+        </a>
+      </div>
+    </section>
+
     <!-- CURRENT AVAILABLE PROMOTIONS SECTION -->
     <section class="section promotions" id="promotions">
       <div class="container">
@@ -351,12 +394,13 @@
           </p>
         </div>
 
-        <div class="signature-grid">
-          <article class="sig-card tilt-card reveal" data-dish-id="nasi-goreng">
+        <div class="signature-grid bento-grid">
+          <article class="sig-card bento-hero tilt-card reveal" data-dish-id="nasi-goreng">
             <div class="card-spotlight" aria-hidden="true"></div>
             <div class="sig-img-wrap">
               <img src="./assets/dish-nasi-goreng.jpg" alt="Crystal Wok Signature Nasi Goreng with crispy egg and satay" loading="lazy" />
-              <span class="dish-tag tag-gold">★ Fan Favorite</span>
+              <span class="dish-tag tag-red">★ #1 Most Ordered</span>
+              <span class="prep-badge">⚡ 12 min</span>
             </div>
             <div class="sig-body">
               <div class="sig-top">
@@ -365,8 +409,8 @@
               </div>
               <p>Wok-seared spiced rice tossed with tender chicken, chili paste, caramelized shallots, crowned with a golden sunny-side egg &amp; crisp prawn crackers.</p>
               <div class="sig-footer">
-                <span class="meta-chip">🌶️ Medium Spice</span>
-                <span class="link-arrow">Inspect Dish →</span>
+                <span class="meta-chip">🌶️ Medium · 4.9★ Rated</span>
+                <button type="button" class="add-chip-btn" data-add-bag="nasi-goreng">+ Add to Bag</button>
               </div>
             </div>
           </article>
@@ -375,17 +419,18 @@
             <div class="card-spotlight" aria-hidden="true"></div>
             <div class="sig-img-wrap">
               <img src="./assets/dish-tom-yum.jpg" alt="Steaming Thai Tom Yum Prawn Soup in crimson ceramic bowl" loading="lazy" />
-              <span class="dish-tag tag-red">🏮 Signature Red Bowl</span>
+              <span class="dish-tag tag-red">🏮 Red Bowl Classic</span>
+              <span class="prep-badge">⚡ 10 min</span>
             </div>
             <div class="sig-body">
               <div class="sig-top">
                 <h3>Thai Tom Yum Soup</h3>
                 <span class="price-pill">LKR 1,287</span>
               </div>
-              <p>Served piping hot in our signature crimson bowl — aromatic hot-and-sour broth infused with lemongrass, kaffir lime, chili oil, and plump tiger prawns.</p>
+              <p>Aromatic hot-and-sour broth infused with lemongrass, kaffir lime, chili oil, and plump tiger prawns.</p>
               <div class="sig-footer">
                 <span class="meta-chip">🦐 Fresh Prawns</span>
-                <span class="link-arrow">Inspect Dish →</span>
+                <button type="button" class="add-chip-btn" data-add-bag="tom-yum">+ Add</button>
               </div>
             </div>
           </article>
@@ -394,17 +439,18 @@
             <div class="card-spotlight" aria-hidden="true"></div>
             <div class="sig-img-wrap">
               <img src="./assets/dish-cheese-kottu.jpg" alt="Sizzling Cheese Chicken Kottu in cast iron skillet" loading="lazy" />
-              <span class="dish-tag tag-red">🔥 Best Seller</span>
+              <span class="dish-tag tag-gold">🔥 Best Seller</span>
+              <span class="prep-badge">⚡ 15 min</span>
             </div>
             <div class="sig-body">
               <div class="sig-top">
                 <h3>Cheese Chicken Kottu</h3>
                 <span class="price-pill">LKR 1,358</span>
               </div>
-              <p>Rhythmically chopped flaky godamba roti seared on a blistering griddle with roast chicken, curry leaves, spiced gravy, and a molten blanket of cheese.</p>
+              <p>Flaky godamba roti seared on a blistering griddle with roast chicken, curry leaves, gravy &amp; molten cheese.</p>
               <div class="sig-footer">
                 <span class="meta-chip">🧀 Extra Creamy</span>
-                <span class="link-arrow">Inspect Dish →</span>
+                <button type="button" class="add-chip-btn" data-add-bag="cheese-kottu">+ Add</button>
               </div>
             </div>
           </article>
@@ -414,16 +460,17 @@
             <div class="sig-img-wrap">
               <img src="./assets/dish-pasta.jpg" alt="Creamy Chicken & Garlic Pasta in matte charcoal bowl" loading="lazy" />
               <span class="dish-tag tag-gold">House Fusion</span>
+              <span class="prep-badge">⚡ 14 min</span>
             </div>
             <div class="sig-body">
               <div class="sig-top">
                 <h3>Cream Chicken Pasta</h3>
                 <span class="price-pill">LKR 1,450</span>
               </div>
-              <p>Al dente pasta folded into velvety roasted-garlic parmesan cream with herb-seared chicken, cracked black pepper, and optional chili heat.</p>
+              <p>Al dente pasta folded into velvety roasted-garlic parmesan cream with herb-seared chicken &amp; black pepper.</p>
               <div class="sig-footer">
                 <span class="meta-chip">🌿 Veg Option</span>
-                <span class="link-arrow">Inspect Dish →</span>
+                <button type="button" class="add-chip-btn" data-add-bag="cream-pasta">+ Add</button>
               </div>
             </div>
           </article>
@@ -794,6 +841,54 @@
       </div>
     </div>
   </dialog>
+
+  <!-- SLIDE-OVER MODERN ORDER BAG DRAWER -->
+  <div class="bag-backdrop" id="bagBackdrop" aria-hidden="true"></div>
+  <aside class="bag-drawer" id="bagDrawer" aria-label="Your Order Bag" aria-hidden="true">
+    <div class="bag-header">
+      <div>
+        <span class="eyebrow" style="margin:0">Express Takeaway &amp; Pre-Order</span>
+        <h3>Your Wok Bag</h3>
+      </div>
+      <button type="button" class="dialog-close" id="closeBagBtn" aria-label="Close Order Bag" style="position:static">✕</button>
+    </div>
+
+    <div class="bag-mode-toggle" role="radiogroup" aria-label="Order Type">
+      <button type="button" class="mode-btn active" data-order-mode="Takeaway Pickup (15-20 min)">🥡 Takeaway Pickup</button>
+      <button type="button" class="mode-btn" data-order-mode="Dine-In Pre-Order">🪑 Dine-In Pre-Order</button>
+    </div>
+
+    <div class="bag-items" id="bagItems">
+      <div class="bag-empty">
+        <span style="font-size:2rem">🥢</span>
+        <strong>Your wok bag is empty</strong>
+        <p>Tap <em>+ Add</em> on any dish from the menu to build an instant WhatsApp pickup order.</p>
+      </div>
+    </div>
+
+    <div class="bag-promo-row">
+      <input type="text" id="bagPromoInput" placeholder="Promo code (e.g. LUNCH20, WOK15)" aria-label="Promo code" />
+      <button type="button" class="btn btn-outline btn-sm" id="applyPromoBtn">Apply</button>
+    </div>
+    <div class="bag-promo-msg" id="bagPromoMsg"></div>
+
+    <div class="bag-footer">
+      <div class="bag-totals">
+        <div class="total-line"><span>Subtotal</span><span id="bagSubtotal">LKR 0</span></div>
+        <div class="total-line discount" id="bagDiscountRow" hidden><span>Promo Discount</span><span id="bagDiscount">-LKR 0</span></div>
+        <div class="total-line grand"><span>Estimated Total</span><strong id="bagTotal">LKR 0</strong></div>
+      </div>
+      <a id="bagWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block btn-lg is-disabled">
+        Send Order via WhatsApp ↗
+      </a>
+      <a href="https://www.ubereats.com/lk/store/crystal-wok-colombo-08/8rgObPdqW0CdvBkffuT6Vw" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-block btn-sm">
+        Need Delivery? Order on Uber Eats ↗
+      </a>
+    </div>
+  </aside>
+
+  <!-- LIVE TOAST FEEDBACK -->
+  <div class="cw-toast" id="cwToast" role="status" aria-live="polite"></div>
 
   <script src="./app.js" defer></script>
 </body>

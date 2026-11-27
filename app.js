@@ -249,6 +249,7 @@ window.addEventListener("DOMContentLoaded", () => {
   initMagneticButtons();
   initTiltCards();
   initPromotions();
+  initOrderBag();
   initMenuSystem();
   initCounters();
   initLiveColomboHours();
@@ -426,7 +427,8 @@ function initTiltCards() {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   document.querySelectorAll(".tilt-card").forEach((card) => {
-    card.addEventListener("click", () => {
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("[data-add-bag]")) return;
       const id = card.dataset.dishId;
       const dish = MENU_ITEMS.find((m) => m.id === id);
       if (dish) openDishModal(dish);
@@ -516,6 +518,222 @@ function initPromotions() {
 }
 
 /* ==========================================================================
+   4.7 Modern Slide-Over Order Bag + Promo Codes + WhatsApp Checkout
+   ========================================================================== */
+const bagState = {
+  items: new Map(), // id -> qty
+  mode: "Takeaway Pickup (15-20 min)",
+  promoCode: null,
+  discountPct: 0
+};
+
+const PROMO_RULES = {
+  LUNCH20: { pct: 20, label: "20% Lunch Combo Discount Applied" },
+  WOK15: { pct: 15, label: "15% Group Feast Discount Applied" },
+  NIGHTWOK: { pct: 10, label: "10% Late-Night Wok Discount Applied" },
+  WOKFEAST: { pct: 10, label: "10% Wok Feast Welcome Discount Applied" }
+};
+
+function parseLkr(priceStr) {
+  const num = parseInt(String(priceStr).replace(/[^\d]/g, ""), 10);
+  return Number.isFinite(num) ? num : 1500;
+}
+
+function formatLkr(num) {
+  return `LKR ${Math.round(num).toLocaleString("en-LK")}`;
+}
+
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById("cwToast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+}
+
+function addToBag(dishId) {
+  const dish = MENU_ITEMS.find((m) => m.id === dishId);
+  if (!dish) return;
+  bagState.items.set(dishId, (bagState.items.get(dishId) || 0) + 1);
+  renderBag();
+
+  const countEl = document.getElementById("bagCount");
+  if (countEl) {
+    countEl.classList.remove("bump");
+    void countEl.offsetWidth;
+    countEl.classList.add("bump");
+    setTimeout(() => countEl.classList.remove("bump"), 300);
+  }
+  showToast(`✓ Added ${dish.name} to your Wok Bag`);
+}
+
+function renderBag() {
+  const listEl = document.getElementById("bagItems");
+  const countEl = document.getElementById("bagCount");
+  const subEl = document.getElementById("bagSubtotal");
+  const discRow = document.getElementById("bagDiscountRow");
+  const discEl = document.getElementById("bagDiscount");
+  const totalEl = document.getElementById("bagTotal");
+  const waBtn = document.getElementById("bagWhatsappBtn");
+  if (!listEl) return;
+
+  let totalQty = 0;
+  let subtotal = 0;
+  const lines = [];
+
+  bagState.items.forEach((qty, id) => {
+    const dish = MENU_ITEMS.find((m) => m.id === id);
+    if (!dish) return;
+    const unit = parseLkr(dish.price);
+    totalQty += qty;
+    subtotal += unit * qty;
+    lines.push({ dish, qty, unit });
+  });
+
+  if (countEl) countEl.textContent = String(totalQty);
+
+  if (!lines.length) {
+    listEl.innerHTML = `
+      <div class="bag-empty">
+        <span style="font-size:2rem">🥢</span>
+        <strong>Your wok bag is empty</strong>
+        <p>Tap <em>+ Add</em> on any dish from the menu to build an instant WhatsApp pickup order.</p>
+      </div>`;
+    if (subEl) subEl.textContent = "LKR 0";
+    if (discRow) discRow.hidden = true;
+    if (totalEl) totalEl.textContent = "LKR 0";
+    waBtn?.classList.add("is-disabled");
+    return;
+  }
+
+  listEl.innerHTML = lines
+    .map(
+      ({ dish, qty, unit }) => `
+      <div class="bag-row">
+        <img src="${dish.img}" alt="${escapeHtml(dish.name)}" />
+        <div class="bag-row-info">
+          <strong>${escapeHtml(dish.name)}</strong>
+          <span>${formatLkr(unit * qty)}</span>
+        </div>
+        <div class="qty-ctrl">
+          <button type="button" data-bag-dec="${dish.id}" aria-label="Decrease quantity">−</button>
+          <span>${qty}</span>
+          <button type="button" data-bag-inc="${dish.id}" aria-label="Increase quantity">+</button>
+        </div>
+      </div>`
+    )
+    .join("");
+
+  listEl.querySelectorAll("[data-bag-dec]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const id = b.dataset.bagDec;
+      const next = (bagState.items.get(id) || 1) - 1;
+      if (next <= 0) bagState.items.delete(id);
+      else bagState.items.set(id, next);
+      renderBag();
+    })
+  );
+
+  listEl.querySelectorAll("[data-bag-inc]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const id = b.dataset.bagInc;
+      bagState.items.set(id, (bagState.items.get(id) || 0) + 1);
+      renderBag();
+    })
+  );
+
+  const discount = bagState.discountPct ? (subtotal * bagState.discountPct) / 100 : 0;
+  const grand = Math.max(0, subtotal - discount);
+
+  if (subEl) subEl.textContent = formatLkr(subtotal);
+  if (discRow) discRow.hidden = discount <= 0;
+  if (discEl) discEl.textContent = `-${formatLkr(discount)}`;
+  if (totalEl) totalEl.textContent = formatLkr(grand);
+
+  const summaryLines = lines
+    .map(({ dish, qty, unit }) => `• ${qty}x ${dish.name} (${formatLkr(unit * qty)})`)
+    .join("\n");
+  const promoText = bagState.promoCode ? `\nPromo Code: ${bagState.promoCode} (-${bagState.discountPct}%)` : "";
+  const msg = encodeURIComponent(
+    `Hello Crystal Wok Colombo 08! I'd like to place a ${bagState.mode} order:\n\n${summaryLines}${promoText}\n\nEstimated Total: ${formatLkr(grand)}`
+  );
+
+  if (waBtn) {
+    waBtn.href = `https://wa.me/94774998185?text=${msg}`;
+    waBtn.classList.remove("is-disabled");
+  }
+}
+
+function initOrderBag() {
+  const openBtn = document.getElementById("openBagBtn");
+  const closeBtn = document.getElementById("closeBagBtn");
+  const drawer = document.getElementById("bagDrawer");
+  const backdrop = document.getElementById("bagBackdrop");
+  const promoInput = document.getElementById("bagPromoInput");
+  const applyBtn = document.getElementById("applyPromoBtn");
+  const promoMsg = document.getElementById("bagPromoMsg");
+
+  const setOpen = (open) => {
+    drawer?.classList.toggle("is-open", open);
+    backdrop?.classList.toggle("is-open", open);
+    drawer?.setAttribute("aria-hidden", String(!open));
+    backdrop?.setAttribute("aria-hidden", String(!open));
+  };
+
+  openBtn?.addEventListener("click", () => setOpen(true));
+  closeBtn?.addEventListener("click", () => setOpen(false));
+  backdrop?.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && drawer?.classList.contains("is-open")) setOpen(false);
+  });
+
+  // Signature Bento + Add buttons
+  document.querySelectorAll("[data-add-bag]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      addToBag(btn.dataset.addBag);
+    });
+  });
+
+  // Order Mode toggle
+  document.querySelectorAll(".mode-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      bagState.mode = btn.dataset.orderMode;
+      renderBag();
+    });
+  });
+
+  // Promo Code Application
+  applyBtn?.addEventListener("click", () => {
+    const code = (promoInput?.value || "").trim().toUpperCase();
+    const rule = PROMO_RULES[code];
+    if (rule) {
+      bagState.promoCode = code;
+      bagState.discountPct = rule.pct;
+      if (promoMsg) {
+        promoMsg.style.color = "#16a34a";
+        promoMsg.textContent = `✓ ${rule.label}`;
+      }
+      renderBag();
+    } else {
+      bagState.promoCode = null;
+      bagState.discountPct = 0;
+      if (promoMsg) {
+        promoMsg.style.color = "#c81d25";
+        promoMsg.textContent = "Try LUNCH20, WOK15, NIGHTWOK, or WOKFEAST";
+      }
+      renderBag();
+    }
+  });
+
+  renderBag();
+}
+
+/* ==========================================================================
    5. Interactive Menu Filter, Sliding Tab Pill & Instant Search
    ========================================================================== */
 function initMenuSystem() {
@@ -555,15 +773,21 @@ function initMenuSystem() {
       .map(
         (item, idx) => `
       <article class="menu-item" data-dish-id="${item.id}" style="animation-delay: ${Math.min(idx * 35, 280)}ms" tabindex="0" role="button" aria-label="View details for ${escapeHtml(item.name)}">
-        <div>
-          <div class="menu-item-top">
-            <h4>${escapeHtml(item.name)}</h4>
-            <span class="menu-item-price">${escapeHtml(item.price)}</span>
+        <div class="menu-item-head">
+          <img src="${item.img}" alt="${escapeHtml(item.name)}" class="menu-thumb" loading="lazy" />
+          <div style="flex:1;min-width:0">
+            <div class="menu-item-top">
+              <h4>${escapeHtml(item.name)}</h4>
+              <span class="menu-item-price">${escapeHtml(item.price)}</span>
+            </div>
+            <p>${escapeHtml(item.desc)}</p>
           </div>
-          <p>${escapeHtml(item.desc)}</p>
         </div>
-        <div class="menu-item-tags">
-          ${item.tags.map((t) => `<span class="mini-badge ${t.cls}">${escapeHtml(t.label)}</span>`).join("")}
+        <div class="menu-item-footer">
+          <div class="menu-item-tags">
+            ${item.tags.map((t) => `<span class="mini-badge ${t.cls}">${escapeHtml(t.label)}</span>`).join("")}
+          </div>
+          <button type="button" class="menu-add-btn" data-add-bag="${item.id}">+ Add</button>
         </div>
       </article>
     `
@@ -575,7 +799,15 @@ function initMenuSystem() {
         const dish = MENU_ITEMS.find((m) => m.id === el.dataset.dishId);
         if (dish) openDishModal(dish);
       };
-      el.addEventListener("click", open);
+      el.addEventListener("click", (e) => {
+        const addBtn = e.target.closest("[data-add-bag]");
+        if (addBtn) {
+          e.stopPropagation();
+          addToBag(addBtn.dataset.addBag);
+          return;
+        }
+        open();
+      });
       el.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
