@@ -232,46 +232,119 @@ const MENU_ITEMS = [
 ];
 
 /* ==========================================================================
-   1. 5.5-Second Choreographed Noodle-to-Logo Preloader & Ready State
+   1. Studio-Grade Fluid Noodle Ribbon Vortex + Real Logo Preloader (5.4s)
    ========================================================================== */
 window.addEventListener("DOMContentLoaded", () => {
   const preloader = document.getElementById("preloader");
-  const statusEl = document.getElementById("preloaderStatus");
+  const canvas = document.getElementById("noodleCanvas");
+  const fillEl = document.getElementById("preloaderFill");
+  const pctEl = document.getElementById("preloaderPct");
   const skipBtn = document.getElementById("skipIntroBtn");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const DURATION = 5400; // 5.4 seconds
   let finished = false;
-  const timers = [];
+  let rafId = null;
 
   const finishPreloader = () => {
     if (finished) return;
     finished = true;
-    timers.forEach((t) => clearTimeout(t));
+    if (rafId) cancelAnimationFrame(rafId);
     document.body.classList.add("is-ready");
     if (preloader) preloader.classList.add("is-done");
   };
 
-  if (reducedMotion || !preloader) {
+  if (reducedMotion || !preloader || !canvas) {
     finishPreloader();
   } else {
-    const stages = [
-      { at: 1100, text: "Tossing Silky Red Noodles..." },
-      { at: 2300, text: "Garnishing with Fresh Herbs..." },
-      { at: 3500, text: "Sealing the Crystal Wok Emblem..." },
-      { at: 4600, text: "Welcome — A Festival of Taste!" }
+    skipBtn?.addEventListener("click", finishPreloader);
+
+    const ctx = canvas.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let w = window.innerWidth;
+    let h = window.innerHeight;
+
+    const resize = () => {
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    // 5 silky lacquer-red & porcelain-ivory noodle ribbons spiraling into the logo medallion
+    const strands = [
+      { angleOffset: 0, width: 5.5, color: "#c81d25", speed: 1.05, waveAmp: 18, phase: 0 },
+      { angleOffset: 1.25, width: 4.2, color: "#e62e38", speed: 1.18, waveAmp: 14, phase: 1.4 },
+      { angleOffset: 2.5, width: 3.4, color: "#a5151c", speed: 0.96, waveAmp: 20, phase: 2.8 },
+      { angleOffset: 3.8, width: 2.6, color: "rgba(250, 246, 240, 0.72)", speed: 1.25, waveAmp: 12, phase: 4.1 },
+      { angleOffset: 5.05, width: 4.8, color: "#d9232d", speed: 1.08, waveAmp: 16, phase: 5.2 }
     ];
 
-    stages.forEach((s) => {
-      timers.push(
-        setTimeout(() => {
-          if (statusEl && !finished) statusEl.textContent = s.text;
-        }, s.at)
-      );
-    });
+    const startTime = performance.now();
 
-    // Complete after 5.6 seconds
-    timers.push(setTimeout(finishPreloader, 5600));
-    skipBtn?.addEventListener("click", finishPreloader);
+    function drawFrame(now) {
+      if (finished) return;
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / DURATION, 1);
+      const easedProgress = 1 - Math.pow(1 - progress, 2.2);
+
+      // Update smooth percentage & hairline progress bar
+      if (fillEl) fillEl.style.transform = `scaleX(${easedProgress})`;
+      if (pctEl) pctEl.textContent = `${String(Math.round(easedProgress * 100)).padStart(2, "0")}%`;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w / 2;
+      const cy = h / 2 - 46; // Aligns cleanly with the logo medallion center
+      const maxR = Math.hypot(w, h) * 0.56;
+      const targetR = 98; // Exact radius around the 186px real logo medallion
+
+      // Phase: 0 -> 0.55 ribbons spiral tightly inward; 0.55 -> 1.0 graceful orbital glide & soft fade
+      const spiralT = Math.min(progress / 0.55, 1);
+      const easeSpiral = 1 - Math.pow(1 - spiralT, 3);
+      const ribbonFade = progress > 0.72 ? Math.max(0.18, 1 - (progress - 0.72) / 0.28) : 1;
+
+      strands.forEach((s) => {
+        const points = 54;
+        ctx.beginPath();
+        for (let i = 0; i <= points; i++) {
+          const seg = i / points; // 0 = tail, 1 = leading tip
+          const localProgress = Math.max(0, Math.min(1, easeSpiral * 1.15 - (1 - seg) * 0.32));
+          const r = maxR * (1 - localProgress) + targetR * localProgress;
+          const wave = Math.sin(seg * 8 + elapsed * 0.0055 + s.phase) * s.waveAmp * (1 - localProgress * 0.78);
+          const theta = s.angleOffset + elapsed * 0.0022 * s.speed + seg * 2.9 + localProgress * 3.2;
+
+          const x = cx + Math.cos(theta) * (r + wave);
+          const y = cy + Math.sin(theta) * (r + wave);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.width * (1 - easeSpiral * 0.25);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.globalAlpha = ribbonFade * 0.92;
+        ctx.shadowBlur = 18;
+        ctx.shadowColor = "rgba(200, 29, 37, 0.5)";
+        ctx.stroke();
+      });
+
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+
+      if (progress < 1) {
+        rafId = requestAnimationFrame(drawFrame);
+      } else {
+        window.removeEventListener("resize", resize);
+        finishPreloader();
+      }
+    }
+
+    rafId = requestAnimationFrame(drawFrame);
   }
 
   initScrollEffects();

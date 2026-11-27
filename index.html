@@ -22,84 +22,35 @@
   <!-- Scroll Progress Imperial Gold Bar -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Cinematic 5.5s Noodle-to-Logo Intro Preloader -->
+  <!-- Studio-Grade Fluid Noodle Ribbon & Real Logo Preloader (5.5s) -->
   <div class="preloader" id="preloader" aria-label="Loading Crystal Wok">
+    <canvas id="noodleCanvas" class="noodle-canvas" aria-hidden="true"></canvas>
+
     <div class="preloader-inner">
-      <div class="noodle-stage">
-        <!-- Animated SVG that crafts the Crystal Wok logo with live flowing noodles -->
-        <svg class="cw-loader-svg" viewBox="0 0 260 260" width="210" height="210" fill="none" aria-hidden="true">
-          <!-- Soft porcelain backing circle -->
-          <circle cx="130" cy="130" r="118" fill="#ffffff" stroke="rgba(18,17,18,0.08)" stroke-width="1.5" />
-
-          <!-- Rising Wok Steam Wisps -->
-          <g class="loader-steam" stroke="#c81d25" stroke-width="2" stroke-linecap="round" opacity="0.55">
-            <path class="steam-1" d="M104 92 C98 78, 110 70, 104 54" />
-            <path class="steam-2" d="M130 86 C124 70, 136 62, 130 44" />
-            <path class="steam-3" d="M154 92 C148 78, 160 70, 154 54" />
-          </g>
-
-          <!-- Animated Chopsticks lifting/dropping silky red noodles -->
-          <g class="loader-chopsticks">
-            <line x1="150" y1="22" x2="120" y2="86" stroke="#141314" stroke-width="3.2" stroke-linecap="round" />
-            <line x1="164" y1="26" x2="129" y2="88" stroke="#141314" stroke-width="3.2" stroke-linecap="round" />
-            <!-- Hanging noodle strands dropping into the bowl -->
-            <path class="drop-noodle n1" d="M122 86 C116 104, 126 116, 120 132" stroke="#c81d25" stroke-width="3.6" stroke-linecap="round" />
-            <path class="drop-noodle n2" d="M127 87 C133 105, 123 118, 129 134" stroke="#c81d25" stroke-width="3.4" stroke-linecap="round" />
-            <path class="drop-noodle n3" d="M132 88 C139 104, 131 116, 136 130" stroke="#e1252f" stroke-width="3" stroke-linecap="round" />
-          </g>
-
-          <!-- Two Signature Black Leaves (Left of Bowl) -->
-          <g class="loader-leaves">
-            <g class="leaf-left">
-              <path d="M98 124 C74 122, 66 102, 76 92 C88 86, 104 98, 104 124 Z" fill="#141314" />
-              <path d="M84 102 L96 116 M84 112 L91 110 M92 103 L91 111" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
-            </g>
-            <g class="leaf-right">
-              <path d="M114 124 C100 106, 102 82, 116 78 C130 82, 132 106, 118 124 Z" fill="#141314" />
-              <path d="M116 88 L116 118 M116 99 L110 95 M116 106 L122 101" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
-            </g>
-          </g>
-
-          <!-- Signature Chinese Soup Spoon (Right of Bowl) -->
-          <path class="loader-spoon" d="M150 124 L172 80 C175 74, 184 78, 180 86 L166 124 Z" fill="#141314" />
-
-          <!-- Flowing Red Noodle Waves Inside the Bowl (matching Crystal Wok emblem) -->
-          <g class="loader-bowl-noodles" stroke="#c81d25" stroke-width="5.2" stroke-linecap="round" fill="none">
-            <path class="wave-noodle w1" d="M88 136 C104 128, 120 134, 130 150" />
-            <path class="wave-noodle w2" d="M92 148 C106 142, 118 148, 126 164" />
-            <path class="wave-noodle w3" d="M124 168 C126 144, 142 132, 166 134" />
-            <path class="wave-noodle w4" d="M135 168 C138 150, 150 142, 168 144" />
-            <path class="wave-noodle w5" d="M154 134 C156 144, 162 152, 170 156" />
-          </g>
-
-          <!-- Signature Black Bowl Silhouette -->
-          <g class="loader-bowl">
-            <path class="bowl-rim" d="M78 126 H182 C180 158, 158 176, 130 176 C102 176, 80 158, 78 126 Z" stroke="#141314" stroke-width="5" stroke-linejoin="round" fill="none" />
-            <path class="bowl-base" d="M112 175 H148 L145 184 H115 Z" fill="#141314" />
-          </g>
-
-          <!-- Red Chinese Key-Fret Circular Border Ring -->
-          <g class="loader-ring-wrap">
-            <circle class="ring-outer" cx="130" cy="130" r="102" stroke="#c81d25" stroke-width="8" stroke-dasharray="14 8 6 8" fill="none" />
-            <circle class="ring-inner" cx="130" cy="130" r="93" stroke="#c81d25" stroke-width="2.5" stroke-dasharray="10 6" fill="none" />
-          </g>
-        </svg>
-
-        <!-- Final Crisp Original Logo Cross-Fade Reveal -->
-        <img
-          src="./assets/logo.jpg"
-          alt="Crystal Wok — A Festival of Taste"
-          class="preloader-final-logo"
-        />
+      <div class="logo-reveal-stage">
+        <div class="logo-aura" aria-hidden="true"></div>
+        <div class="logo-orbit-ring" aria-hidden="true"></div>
+        <div class="logo-mask-circle">
+          <img
+            src="./assets/logo.jpg"
+            alt="Crystal Wok — A Festival of Taste"
+            class="preloader-real-logo"
+          />
+        </div>
       </div>
 
-      <div class="preloader-wordmark">CRYSTAL WOK</div>
-      <div class="preloader-sub">A FESTIVAL OF TASTE · COLOMBO 08</div>
-      <div class="preloader-status" id="preloaderStatus">Heating the Wok...</div>
-      <div class="preloader-bar"><span></span></div>
+      <div class="preloader-copy">
+        <div class="preloader-wordmark">CRYSTAL WOK</div>
+        <div class="preloader-sub">A FESTIVAL OF TASTE &nbsp;·&nbsp; COLOMBO 08</div>
+      </div>
+
+      <div class="preloader-meter">
+        <div class="preloader-bar"><span id="preloaderFill"></span></div>
+        <span class="preloader-pct" id="preloaderPct">00%</span>
+      </div>
     </div>
 
-    <button type="button" class="skip-intro-btn" id="skipIntroBtn">Skip Intro →</button>
+    <button type="button" class="skip-intro-btn" id="skipIntroBtn">Skip Intro</button>
   </div>
 
   <!-- Navigation Header -->
