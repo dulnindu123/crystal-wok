@@ -687,7 +687,7 @@ function initLiveColomboHours() {
       hoursHint.textContent = isOpen
         ? "● Currently open — walk-ins & Uber Eats orders welcome"
         : "○ Currently closed — pre-book a table for tomorrow";
-      hoursHint.style.color = isOpen ? "#86efac" : "#e8a849";
+      hoursHint.style.color = isOpen ? "#15803d" : "#c81d25";
     }
   } catch {
     if (hoursHint) hoursHint.textContent = "Open every day from 11:00 AM to 11:00 PM";
