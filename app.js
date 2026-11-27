@@ -241,8 +241,8 @@ window.addEventListener("DOMContentLoaded", () => {
     if (preloader) preloader.classList.add("is-done");
   };
 
-  // Crisp, fast cinematic reveal
-  setTimeout(finishPreloader, 650);
+  // Smooth noodle-logo reveal before sweeping into the page
+  setTimeout(finishPreloader, 1450);
 
   initScrollEffects();
   initEmberCanvas();
