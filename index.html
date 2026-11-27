@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crystal Wok — Live Wok-Fired Chinese &amp; Asian Fusion | Colombo 08</title>
+  <meta name="description" content="Crystal Wok at 941 Maradana Road, Colombo 08. Rated 4.6★ on Google. Experience live open-kitchen Chinese & Asian fusion: Signature Basmati Fried Rice, Nasi Goreng, Cheese Kottu, Thai Tom Yum & Pasta. Open daily 11 AM – 11 PM." />
+  <meta name="theme-color" content="#09090b" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Preload Hero LCP Image -->
+  <link rel="preload" as="image" href="./assets/hero-wok.jpg" fetchpriority="high" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Flame Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Cinematic Intro Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-seal">
+        <svg viewBox="0 0 64 64" width="44" height="44" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" />
+          <path d="M16 36c3 9 11 13 16 13s13-4 16-13H16Z" stroke="currentColor" stroke-width="2" />
+          <path d="M26 28c0-4 3-5 3-9M34 28c0-5 4-6 4-11M41 29c0-3 2-4 2-7" stroke="#E8A849" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="preloader-wordmark">CRYSTAL WOK</div>
+      <div class="preloader-sub">COLOMBO 08 · LIVE OPEN KITCHEN</div>
+      <div class="preloader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Crystal Wok Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <rect x="1" y="1" width="34" height="34" rx="10" stroke="url(#cwGrad)" stroke-width="1.5" />
+            <path d="M9 21c2 5.5 6 8 9 8s7-2.5 9-8H9Z" stroke="#FAF6F0" stroke-width="1.6" />
+            <path d="M15 16c0-2.5 2-3 2-6M20 16c0-3 2.5-3.5 2.5-7" stroke="#E8A849" stroke-width="1.6" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="cwGrad" x1="0" y1="0" x2="36" y2="36">
+                <stop stop-color="#D92B2B" />
+                <stop offset="1" stop-color="#E8A849" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Crystal Wok</strong>
+          <small>Colombo 08</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#signatures">Signatures</a>
+        <a href="#menu">Full Menu</a>
+        <a href="#experience">Open Kitchen</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Visit Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://www.ubereats.com/lk/store/crystal-wok-colombo-08/8rgObPdqW0CdvBkffuT6Vw" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm magnetic">
+          <span class="status-dot green"></span> Uber Eats
+        </a>
+        <button type="button" class="btn btn-primary btn-sm magnetic" data-open-reserve>
+          Reserve Table
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <nav class="mobile-nav">
+        <a href="#signatures">Signature Dishes</a>
+        <a href="#menu">Full Menu</a>
+        <a href="#experience">Live Open Kitchen</a>
+        <a href="#reviews">Guest Reviews</a>
+        <a href="#visit">Location &amp; Hours</a>
+      </nav>
+      <div class="mobile-drawer-cta">
+        <button type="button" class="btn btn-primary btn-block" data-open-reserve>Reserve a Table</button>
+        <a href="https://www.ubereats.com/lk/store/crystal-wok-colombo-08/8rgObPdqW0CdvBkffuT6Vw" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-block">Order on Uber Eats</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="hero-media">
+        <img
+          src="./assets/hero-wok.jpg"
+          alt="Chef tossing fiery wok-hei flames over fragrant basmati fried rice and seared prawns at Crystal Wok"
+          class="hero-img"
+          id="heroParallax"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="hero-scrim"></div>
+        <canvas id="emberCanvas" class="ember-canvas" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-badge reveal-hero" style="--delay: 0.1s">
+          <span class="live-pulse" aria-hidden="true"></span>
+          <span id="heroOpenStatus">Open Daily · 11:00 AM – 11:00 PM</span>
+          <span class="sep">·</span>
+          <span>941 Maradana Rd, Colombo 08</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="line-wrap"><span class="line reveal-line" style="--delay: 0.18s">Where Flame Meets</span></span>
+          <span class="line-wrap"><span class="line reveal-line italic-gold" style="--delay: 0.30s">Wok-Hei Craft.</span></span>
+        </h1>
+
+        <p class="hero-lead reveal-hero" style="--delay: 0.42s">
+          Watch every dish come alive in our <strong>live open kitchen</strong> in the heart of Colombo 08.
+          From smoky Basmati Fried Rice and sizzling Cheese Kottu to vibrant Thai Tom Yum &amp; creamy artisan pastas — bold portions, unforgettable flavor.
+        </p>
+
+        <div class="hero-ctas reveal-hero" style="--delay: 0.54s">
+          <a href="https://www.ubereats.com/lk/store/crystal-wok-colombo-08/8rgObPdqW0CdvBkffuT6Vw" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg magnetic">
+            Order on Uber Eats
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+          <button type="button" class="btn btn-glass btn-lg magnetic" data-open-reserve>
+            Book a Table
+          </button>
+          <a href="#menu" class="btn btn-text">
+            Explore Menu <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <div class="hero-trust reveal-hero" style="--delay: 0.66s">
+          <div class="trust-card">
+            <div class="trust-stars" aria-label="4.6 out of 5 stars">★★★★★</div>
+            <div>
+              <strong>4.6 / 5.0</strong>
+              <span>289 Google Reviews</span>
+            </div>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-card">
+            <div class="trust-icon" aria-hidden="true">🔥</div>
+            <div>
+              <strong>Live Open Kitchen</strong>
+              <span>Cooked fresh to order</span>
+            </div>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-card">
+            <div class="trust-icon" aria-hidden="true">🌿</div>
+            <div>
+              <strong>Rs. 1,000 – 2,000</strong>
+              <span>All-You-Can-Eat &amp; Vegan Options</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#signatures" class="scroll-cue" aria-label="Scroll to Signature Dishes">
+        <span>Scroll</span>
+        <div class="scroll-mouse"><i></i></div>
+      </a>
+    </section>
+
+    <!-- KINETIC MARQUEE RIBBON -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>LIVE OPEN KITCHEN</span><span class="dot">✦</span>
+        <span>CRYSTAL BASMATI SPECIAL</span><span class="dot">✦</span>
+        <span>CHEESE CHICKEN KOTTU</span><span class="dot">✦</span>
+        <span>THAI TOM YUM SOUP</span><span class="dot">✦</span>
+        <span>4.6★ GOOGLE RATED</span><span class="dot">✦</span>
+        <span>NASI GORENG</span><span class="dot">✦</span>
+        <span>VEGAN OPTIONS AVAILABLE</span><span class="dot">✦</span>
+        <span>OPEN UNTIL 11 PM DAILY</span><span class="dot">✦</span>
+        <!-- Duplicate for seamless loop -->
+        <span>LIVE OPEN KITCHEN</span><span class="dot">✦</span>
+        <span>CRYSTAL BASMATI SPECIAL</span><span class="dot">✦</span>
+        <span>CHEESE CHICKEN KOTTU</span><span class="dot">✦</span>
+        <span>THAI TOM YUM SOUP</span><span class="dot">✦</span>
+        <span>4.6★ GOOGLE RATED</span><span class="dot">✦</span>
+        <span>NASI GORENG</span><span class="dot">✦</span>
+        <span>VEGAN OPTIONS AVAILABLE</span><span class="dot">✦</span>
+        <span>OPEN UNTIL 11 PM DAILY</span><span class="dot">✦</span>
+      </div>
+    </div>
+
+    <!-- SIGNATURE DISHES SHOWCASE (3D Tilt + Spotlight Cards) -->
+    <section class="section signatures" id="signatures">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Chef's Hall of Fame</span>
+            <h2 class="section-title">Colombo 08's Most <span class="italic-gold">Craved</span> Bowls</h2>
+          </div>
+          <p class="section-desc">
+            Generous, wok-fired plates crafted with fragrant long-grain basmati, Sri Lankan spices, and silky house sauces. Tap any dish for full details or instant ordering.
+          </p>
+        </div>
+
+        <div class="signature-grid">
+          <article class="sig-card tilt-card reveal" data-dish-id="nasi-goreng">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="sig-img-wrap">
+              <img src="./assets/dish-nasi-goreng.jpg" alt="Crystal Wok Signature Nasi Goreng with crispy egg and satay" loading="lazy" />
+              <span class="dish-tag tag-gold">★ Fan Favorite</span>
+            </div>
+            <div class="sig-body">
+              <div class="sig-top">
+                <h3>Signature Nasi Goreng</h3>
+                <span class="price-pill">LKR 1,235</span>
+              </div>
+              <p>Wok-seared spiced rice tossed with tender chicken, chili paste, caramelized shallots, crowned with a golden sunny-side egg &amp; crisp prawn crackers.</p>
+              <div class="sig-footer">
+                <span class="meta-chip">🌶️ Medium Spice</span>
+                <span class="link-arrow">Inspect Dish →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="sig-card tilt-card reveal" data-dish-id="cheese-kottu">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="sig-img-wrap">
+              <img src="./assets/dish-cheese-kottu.jpg" alt="Sizzling Cheese Chicken Kottu in cast iron skillet" loading="lazy" />
+              <span class="dish-tag tag-red">🔥 Best Seller</span>
+            </div>
+            <div class="sig-body">
+              <div class="sig-top">
+                <h3>Cheese Chicken Kottu</h3>
+                <span class="price-pill">LKR 1,358</span>
+              </div>
+              <p>Rhythmically chopped flaky godamba roti seared on a blistering griddle with roast chicken, curry leaves, spiced gravy, and a molten blanket of cheese.</p>
+              <div class="sig-footer">
+                <span class="meta-chip">🧀 Extra Creamy</span>
+                <span class="link-arrow">Inspect Dish →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="sig-card tilt-card reveal" data-dish-id="tom-yum">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="sig-img-wrap">
+              <img src="./assets/dish-tom-yum.jpg" alt="Steaming Thai Tom Yum Prawn Soup in crimson bowl" loading="lazy" />
+              <span class="dish-tag tag-gold">Signature Bowl</span>
+            </div>
+            <div class="sig-body">
+              <div class="sig-top">
+                <h3>Thai Tom Yum Soup</h3>
+                <span class="price-pill">LKR 1,287</span>
+              </div>
+              <p>Aromatic hot-and-sour broth infused with bruised lemongrass, kaffir lime leaves, galangal, chili oil, and plump tiger prawns served piping hot.</p>
+              <div class="sig-footer">
+                <span class="meta-chip">🦐 Fresh Prawns</span>
+                <span class="link-arrow">Inspect Dish →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="sig-card tilt-card reveal" data-dish-id="cream-pasta">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="sig-img-wrap">
+              <img src="./assets/dish-pasta.jpg" alt="Creamy Chicken & Garlic Pasta in matte charcoal bowl" loading="lazy" />
+              <span class="dish-tag tag-dark">Fusion Favorite</span>
+            </div>
+            <div class="sig-body">
+              <div class="sig-top">
+                <h3>Cream Chicken Pasta</h3>
+                <span class="price-pill">LKR 1,450</span>
+              </div>
+              <p>Al dente pasta folded into velvety roasted-garlic parmesan cream with herb-seared chicken, cracked black pepper, and optional chili heat.</p>
+              <div class="sig-footer">
+                <span class="meta-chip">🌿 Veg Option</span>
+                <span class="link-arrow">Inspect Dish →</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE FULL MENU SECTION -->
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Curated Menu · LKR Pricing</span>
+          <h2 class="section-title">Explore the <span class="italic-gold">Wok &amp; Grill</span></h2>
+          <p class="section-desc">
+            From iconic Chinese rice &amp; chopsuey to Sri Lankan kottu, comforting soups, pastas, and hearty mains. Vegan-friendly preparations available on request.
+          </p>
+        </div>
+
+        <!-- Animated Filter Tabs + Search -->
+        <div class="menu-controls reveal">
+          <div class="filter-tabs" role="tablist" aria-label="Menu Categories" id="menuTabs">
+            <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-cat="all">All Dishes</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="rice">Wok Rice</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="kottu">Kottu &amp; Noodles</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="pasta">Pasta</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="soups">Soups &amp; Starters</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="mains">Chef's Mains</button>
+          </div>
+
+          <div class="menu-search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="menuSearch" placeholder="Search fried rice, kottu, prawns, vegan..." aria-label="Search menu items" />
+          </div>
+        </div>
+
+        <!-- Menu Grid Populated via JS -->
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+
+        <div class="menu-cta-bar reveal">
+          <div>
+            <strong>Craving Crystal Wok at home or the office?</strong>
+            <p>Live delivery across Colombo via Uber Eats, or call <a href="tel:+94774998185">+94 77 499 8185</a> for quick takeaway pickup.</p>
+          </div>
+          <a href="https://www.ubereats.com/lk/store/crystal-wok-colombo-08/8rgObPdqW0CdvBkffuT6Vw" target="_blank" rel="noopener noreferrer" class="btn btn-primary magnetic">
+            Order Full Menu on Uber Eats ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE OPEN KITCHEN & STORY EXPERIENCE -->
+    <section class="section experience" id="experience">
+      <div class="container exp-grid">
+        <div class="exp-media reveal">
+          <div class="exp-img-frame">
+            <img src="./assets/open-kitchen.jpg" alt="Crystal Wok warm dining room and live open wok kitchen in Colombo 08" loading="lazy" />
+          </div>
+          <div class="exp-floating-card">
+            <span class="exp-badge-num">100%</span>
+            <div>
+              <strong>Live Open Kitchen</strong>
+              <span>Watch your meal tossed in real time</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-content reveal">
+          <span class="eyebrow">The Crystal Wok Experience</span>
+          <h2 class="section-title">Theater of Fire, <span class="italic-gold">Warmth of Colombo</span></h2>
+          <p class="exp-lead">
+            Tucked along Maradana Road near Nalanda College, Crystal Wok isn't just a meal — it's an intimate, flame-kissed dining ritual. Our open kitchen lets you hear the sizzle, smell the toasted garlic and chili, and watch our chefs craft every plate fresh to order.
+          </p>
+
+          <ul class="exp-pillars">
+            <li>
+              <span class="pillar-num">01</span>
+              <div>
+                <strong>Generous, Honest Portions</strong>
+                <p>Built for sharing with friends, late-night cravings, and hearty family dinners between Rs. 1,000–2,000.</p>
+              </div>
+            </li>
+            <li>
+              <span class="pillar-num">02</span>
+              <div>
+                <strong>All-You-Can-Eat &amp; Vegan Friendly</strong>
+                <p>Whether you're feasting on mixed chopsuey or looking for plant-based wok stir-fries and pastas, everyone eats well.</p>
+              </div>
+            </li>
+            <li>
+              <span class="pillar-num">03</span>
+              <div>
+                <strong>Genuine Late-Night Hospitality</strong>
+                <p>Open every single day from 11:00 AM right through 11:00 PM with friendly service that guests rave about.</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <strong class="counter" data-target="4.6" data-decimals="1">0.0</strong><span>★</span>
+              <small>Google Rating</small>
+            </div>
+            <div class="stat-box">
+              <strong class="counter" data-target="289" data-decimals="0">0</strong><span>+</span>
+              <small>Verified Reviews</small>
+            </div>
+            <div class="stat-box">
+              <strong class="counter" data-target="12" data-decimals="0">0</strong><span>hrs</span>
+              <small>Open Daily</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUEST REVIEWS -->
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">4.6 ★ Across 289 Google Reviews</span>
+          <h2 class="section-title">Loved by <span class="italic-gold">Colombo Diners</span></h2>
+        </div>
+
+        <div class="reviews-grid">
+          <blockquote class="review-card reveal">
+            <div class="review-stars">★★★★★</div>
+            <p>"The Nasi Goreng and Crystal Basmati Special Fried Rice are unbeatable for the price. Huge portions, smoky wok flavor, and you can actually watch the chefs cook in the open kitchen!"</p>
+            <footer>
+              <div class="avatar">DK</div>
+              <div>
+                <strong>Dinuka K.</strong>
+                <span>Google Local Guide · Dine-in</span>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="review-card reveal">
+            <div class="review-stars">★★★★★</div>
+            <p>"We arrived close to closing time and the staff were still so warm and welcoming. The Cheese Chicken Kottu and Thai Tom Yum soup hit the spot every single time."</p>
+            <footer>
+              <div class="avatar">SR</div>
+              <div>
+                <strong>Shenali R.</strong>
+                <span>Verified Diner · Late Dinner</span>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="review-card reveal">
+            <div class="review-stars">★★★★★</div>
+            <p>"Fast delivery on Uber Eats and everything arrives piping hot. Their Mongolian Rice and Devilled Chicken are our Friday night office staple in Colombo 08."</p>
+            <footer>
+              <div class="avatar">AM</div>
+              <div>
+                <strong>Azeem M.</strong>
+                <span>Uber Eats Regular · Borella</span>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISIT US & CONVERSION HUB -->
+    <section class="section visit" id="visit">
+      <div class="container">
+        <div class="visit-card reveal">
+          <div class="visit-info">
+            <span class="eyebrow">Find Us in Colombo 08</span>
+            <h2 class="section-title">Dine In, Takeaway, or <span class="italic-gold">Delivered Hot</span></h2>
+            <p class="visit-sub">Conveniently situated on Maradana Road right near Nalanda College &amp; Ward Place.</p>
+
+            <div class="info-list">
+              <div class="info-item">
+                <span class="info-icon" aria-hidden="true">📍</span>
+                <div>
+                  <strong>Address</strong>
+                  <p>941 Maradana Road, Colombo 08 (Borella), Sri Lanka</p>
+                  <small class="hint">Roadside parking available along Maradana Road</small>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <span class="info-icon" aria-hidden="true">🕒</span>
+                <div>
+                  <strong>Opening Hours</strong>
+                  <p>Monday – Sunday: 11:00 AM – 11:00 PM</p>
+                  <small class="hint" id="liveHoursHint">Checking Colombo time...</small>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <span class="info-icon" aria-hidden="true">📞</span>
+                <div>
+                  <strong>Direct Phone &amp; Reservations</strong>
+                  <p>
+                    <a href="tel:+94774998185">+94 77 499 8185</a> &nbsp;·&nbsp;
+                    <a href="tel:+94704995678">+94 70 499 5678</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="visit-actions">
+              <button type="button" class="btn btn-primary magnetic" data-open-reserve>Reserve Your Table</button>
+              <a href="https://www.google.com/maps/search/?api=1&query=Crystal+Wok+941+Maradana+Road+Colombo+08" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                Get Directions ↗
+              </a>
+              <a href="https://www.facebook.com/p/Crystal-Wok-61578686591883/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                Facebook Page ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="visit-map-panel">
+            <div class="map-visual">
+              <iframe
+                title="Crystal Wok Location on Google Maps — 941 Maradana Road, Colombo 08"
+                src="https://www.google.com/maps?q=Crystal+Wok,+941+Maradana+Road,+Colombo+08&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+            <div class="visit-promo-strip">
+              <span>🎉 Planning a group dinner or office lunch?</span>
+              <button type="button" class="text-btn" data-open-reserve>Book ahead →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Crystal Wok</strong>
+        <p>Live Wok-Fired Chinese &amp; Asian Fusion · 941 Maradana Road, Colombo 08.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.ubereats.com/lk/store/crystal-wok-colombo-08/8rgObPdqW0CdvBkffuT6Vw" target="_blank" rel="noopener noreferrer">Uber Eats</a>
+        <a href="https://www.facebook.com/p/Crystal-Wok-61578686591883/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="tel:+94774998185">Call +94 77 499 8185</a>
+        <a href="#top">Back to Top ↑</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="yearNow">2026</span> Crystal Wok Colombo 08. All rights reserved.</span>
+      <span>Crafted with wok-hei passion.</span>
+    </div>
+  </footer>
+
+  <!-- FLOATING STICKY CONVERSION BAR -->
+  <aside class="sticky-cta" id="stickyCta" aria-label="Quick Actions">
+    <div class="sticky-cta-inner">
+      <span class="sticky-label">🔥 Hungry? Crystal Wok is ready.</span>
+      <div class="sticky-btns">
+        <button type="button" class="btn btn-glass btn-sm" data-open-reserve>Reserve Table</button>
+        <a href="https://www.ubereats.com/lk/store/crystal-wok-colombo-08/8rgObPdqW0CdvBkffuT6Vw" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Order Uber Eats ↗</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- NATIVE MODAL: TABLE RESERVATION -->
+  <dialog class="cw-dialog" id="reserveDialog" aria-labelledby="reserveTitle">
+    <div class="dialog-box">
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Close reservation modal">✕</button>
+      <div id="reserveFormView">
+        <span class="eyebrow">Instant Table Request</span>
+        <h3 id="reserveTitle">Reserve at Crystal Wok</h3>
+        <p class="dialog-sub">941 Maradana Road, Colombo 08 · Open Daily 11 AM – 11 PM</p>
+
+        <form id="reserveForm" class="reserve-form">
+          <div class="form-row">
+            <label>
+              Your Name
+              <input type="text" name="name" required placeholder="e.g., Kasun Perera" autocomplete="name" />
+            </label>
+            <label>
+              Phone / WhatsApp
+              <input type="tel" name="phone" required placeholder="+94 77 123 4567" autocomplete="tel" />
+            </label>
+          </div>
+
+          <div class="form-row three">
+            <label>
+              Date
+              <input type="date" name="date" id="reserveDate" required />
+            </label>
+            <label>
+              Time
+              <select name="time" required>
+                <option value="12:00 PM">12:00 PM (Lunch)</option>
+                <option value="1:00 PM">1:00 PM (Lunch)</option>
+                <option value="2:00 PM">2:00 PM</option>
+                <option value="6:30 PM">6:30 PM (Early Dinner)</option>
+                <option value="7:30 PM" selected>7:30 PM (Prime Dinner)</option>
+                <option value="8:30 PM">8:30 PM</option>
+                <option value="9:30 PM">9:30 PM (Late Dinner)</option>
+              </select>
+            </label>
+            <label>
+              Guests
+              <select name="guests" required>
+                <option value="2 Guests">2 Guests</option>
+                <option value="4 Guests" selected>4 Guests</option>
+                <option value="6 Guests">6 Guests</option>
+                <option value="8+ Group">8+ Group</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Seating &amp; Notes (Optional)
+            <input type="text" name="notes" placeholder="e.g., Near open kitchen, vegan dishes, birthday..." />
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Confirm Reservation Request</button>
+        </form>
+      </div>
+
+      <div id="reserveSuccessView" class="reserve-success" hidden>
+        <div class="success-icon">✓</div>
+        <h3>Table Request Ready!</h3>
+        <p id="reserveSummaryText"></p>
+        <div class="success-actions">
+          <a id="whatsappConfirmLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+            Send Instant WhatsApp Confirmation ↗
+          </a>
+          <a href="tel:+94774998185" class="btn btn-outline btn-block">Or Call +94 77 499 8185</a>
+          <button type="button" class="btn btn-text" id="reserveResetBtn">Book Another Table</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE MODAL: DISH DETAIL VIEWER -->
+  <dialog class="cw-dialog" id="dishDialog" aria-labelledby="dishModalTitle">
+    <div class="dialog-box dish-dialog-box">
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Close dish details">✕</button>
+      <div class="dish-modal-media" id="dishModalMedia"></div>
+      <div class="dish-modal-body">
+        <div class="dish-modal-badges" id="dishModalBadges"></div>
+        <h3 id="dishModalTitle"></h3>
+        <div class="dish-modal-price" id="dishModalPrice"></div>
+        <p id="dishModalDesc"></p>
+        <div class="dish-modal-actions">
+          <a href="https://www.ubereats.com/lk/store/crystal-wok-colombo-08/8rgObPdqW0CdvBkffuT6Vw" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Order on Uber Eats ↗
+          </a>
+          <button type="button" class="btn btn-outline" data-open-reserve>Dine In &amp; Reserve</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
