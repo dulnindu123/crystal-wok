@@ -52,6 +52,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#promotions" class="nav-promo-link">Promotions <span class="nav-pill-tag">LIVE</span></a>
         <a href="#signatures">Signatures</a>
         <a href="#menu">Chinese Menu</a>
         <a href="#experience">Open Kitchen</a>
@@ -75,6 +76,7 @@
     <!-- Mobile Drawer -->
     <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
       <nav class="mobile-nav">
+        <a href="#promotions">Current Promotions · 优惠活动 🔥</a>
         <a href="#signatures">Signature Dishes · 招牌菜</a>
         <a href="#menu">Full Chinese Menu · 菜单</a>
         <a href="#experience">Live Open Kitchen · 明档厨房</a>
@@ -220,6 +222,122 @@
       </div>
     </div>
 
+    <!-- CURRENT AVAILABLE PROMOTIONS SECTION -->
+    <section class="section promotions" id="promotions">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow"><span class="cn-inline">优惠活动</span> · Current Available Promotions</span>
+            <h2 class="section-title">Exclusive <span class="italic-gold">Wok Offers</span> Right Now</h2>
+          </div>
+          <div class="promo-filter-bar" role="tablist" aria-label="Filter Promotions" id="promoTabs">
+            <button type="button" class="promo-tab active" role="tab" aria-selected="true" data-promo-cat="all">All Active</button>
+            <button type="button" class="promo-tab" role="tab" aria-selected="false" data-promo-cat="dine-in">Dine-In</button>
+            <button type="button" class="promo-tab" role="tab" aria-selected="false" data-promo-cat="delivery">Uber Eats</button>
+            <button type="button" class="promo-tab" role="tab" aria-selected="false" data-promo-cat="group">Group Feasts</button>
+          </div>
+        </div>
+
+        <div class="promo-grid" id="promoGrid" aria-live="polite">
+          <article class="promo-card featured reveal" data-promo-cat="dine-in">
+            <div class="promo-ribbon">🔥 MOST POPULAR</div>
+            <div class="promo-top">
+              <span class="promo-type">Dine-In · Colombo 08</span>
+              <span class="promo-badge-save">UNLIMITED</span>
+            </div>
+            <h3>All-You-Can-Eat Chinese Wok Feast</h3>
+            <p>Experience unlimited live wok-fired Chinese Fried Rice, Noodles, Chopsuey, and Devilled favorites served hot straight from our open kitchen.</p>
+            <div class="promo-meta">
+              <span>🕒 Daily · 11:00 AM – 11:00 PM</span>
+              <span>🌿 Vegan dishes included</span>
+            </div>
+            <div class="promo-actions">
+              <button type="button" class="btn btn-primary btn-sm magnetic" data-claim-promo="All-You-Can-Eat Chinese Wok Feast">
+                Reserve Feast Table
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm copy-code-btn" data-copy-code="WOKFEAST">
+                Code: <strong>WOKFEAST</strong>
+              </button>
+            </div>
+          </article>
+
+          <article class="promo-card reveal" data-promo-cat="dine-in">
+            <div class="promo-top">
+              <span class="promo-type">Midday Special · Dine-In &amp; Takeaway</span>
+              <span class="promo-badge-save">SAVE 20%</span>
+            </div>
+            <h3>Colombo 08 Express Lunch Combo</h3>
+            <p>Your choice of Chicken Basmati Fried Rice or Signature Nasi Goreng paired with steaming Cream of Chicken or Sweet Corn Soup.</p>
+            <div class="promo-price-row">
+              <span class="promo-now">LKR 1,650</span>
+              <span class="promo-was">LKR 2,060</span>
+            </div>
+            <div class="promo-meta">
+              <span>🕒 Daily · 11:00 AM – 3:00 PM</span>
+            </div>
+            <div class="promo-actions">
+              <button type="button" class="btn btn-outline btn-sm magnetic" data-claim-promo="Colombo 08 Express Lunch Combo (LKR 1,650)">
+                Book Lunch Table
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm copy-code-btn" data-copy-code="LUNCH20">
+                Code: <strong>LUNCH20</strong>
+              </button>
+            </div>
+          </article>
+
+          <article class="promo-card reveal" data-promo-cat="delivery">
+            <div class="promo-top">
+              <span class="promo-type">Late-Night Cravings · Uber Eats &amp; Dine-In</span>
+              <span class="promo-badge-save">DUO DEAL</span>
+            </div>
+            <h3>Kottu &amp; Red-Bowl Tom Yum Duo</h3>
+            <p>Sizzling Cheese Chicken Kottu paired with our iconic crimson-bowl Thai Tom Yum Prawn Soup — ideal for evening &amp; late-night cravings.</p>
+            <div class="promo-price-row">
+              <span class="promo-now">LKR 2,350</span>
+              <span class="promo-was">LKR 2,645</span>
+            </div>
+            <div class="promo-meta">
+              <span>🌙 Evenings · 6:00 PM – 11:00 PM</span>
+            </div>
+            <div class="promo-actions">
+              <a href="https://www.ubereats.com/lk/store/crystal-wok-colombo-08/8rgObPdqW0CdvBkffuT6Vw" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm magnetic">
+                Order on Uber Eats ↗
+              </a>
+              <button type="button" class="btn btn-ghost btn-sm copy-code-btn" data-copy-code="NIGHTWOK">
+                Code: <strong>NIGHTWOK</strong>
+              </button>
+            </div>
+          </article>
+
+          <article class="promo-card reveal" data-promo-cat="group">
+            <div class="promo-top">
+              <span class="promo-type">Group &amp; Office Feast · 4 Guests</span>
+              <span class="promo-badge-save">15% OFF</span>
+            </div>
+            <h3>Imperial Family &amp; Office Bundle</h3>
+            <p>Crystal Basmati Special Fried Rice + Mixed Chopsuey Rice + Sri Lankan Devilled Chicken + 4 Starter Soups. Pre-book for instant table setup.</p>
+            <div class="promo-meta">
+              <span>👥 Ideal for 4–5 Diners</span>
+              <span>📍 Maradana Rd / Borella</span>
+            </div>
+            <div class="promo-actions">
+              <button type="button" class="btn btn-outline btn-sm magnetic" data-claim-promo="Imperial Family & Office Bundle (15% OFF - Code WOK15)">
+                Claim Group Offer
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm copy-code-btn" data-copy-code="WOK15">
+                Code: <strong>WOK15</strong>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHINESE IMPERIAL DIVIDER -->
+    <div class="cn-divider" aria-hidden="true">
+      <span></span><i>❖</i><span></span>
+    </div>
+
     <!-- SIGNATURE DISHES SHOWCASE -->
     <section class="section signatures" id="signatures">
       <div class="container">
@@ -334,6 +452,7 @@
           <div class="filter-tabs" role="tablist" aria-label="Menu Categories" id="menuTabs">
             <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
             <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-cat="all">All Dishes</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="promos">🔥 Promotions</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="rice">Chinese Rice</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="soups">Soups &amp; Devilled</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="kottu">Kottu &amp; Noodles</button>

@@ -3,6 +3,34 @@
    ========================================================================== */
 
 const MENU_ITEMS = [
+  // Current Promotions (also filterable in Menu)
+  {
+    id: "promo-lunch-combo",
+    name: "Express Lunch Wok Combo (20% OFF)",
+    category: "promos",
+    price: "LKR 1,650",
+    desc: "PROMO: Chicken Basmati Fried Rice or Nasi Goreng + Cream of Chicken or Sweet Corn Soup. Available daily 11:00 AM – 3:00 PM (Use code LUNCH20).",
+    tags: [{ label: "🔥 Save 20%", cls: "hot" }, { label: "11 AM – 3 PM", cls: "star" }],
+    img: "./assets/dish-nasi-goreng.jpg"
+  },
+  {
+    id: "promo-night-duo",
+    name: "Late-Night Kottu & Tom Yum Duo",
+    category: "promos",
+    price: "LKR 2,350",
+    desc: "PROMO: Sizzling Cheese Chicken Kottu + signature red-bowl Thai Tom Yum Prawn Soup. Available evenings 6:00 PM – 11:00 PM (Use code NIGHTWOK).",
+    tags: [{ label: "🌙 Duo Deal", cls: "hot" }, { label: "Best Seller", cls: "star" }],
+    img: "./assets/dish-cheese-kottu.jpg"
+  },
+  {
+    id: "promo-ayce",
+    name: "All-You-Can-Eat Chinese Wok Feast",
+    category: "promos",
+    price: "Dine-In Promo",
+    desc: "PROMO: Unlimited live wok-fired Chinese Fried Rice, Noodles, Chopsuey & Devilled selections at 941 Maradana Rd. Vegan options included (Code WOKFEAST).",
+    tags: [{ label: "🏮 Unlimited", cls: "hot" }, { label: "🌿 Vegan Options", cls: "veg" }],
+    img: "./assets/open-kitchen.jpg"
+  },
   // Wok Rice
   {
     id: "crystal-basmati",
@@ -220,6 +248,7 @@ window.addEventListener("DOMContentLoaded", () => {
   initEmberCanvas();
   initMagneticButtons();
   initTiltCards();
+  initPromotions();
   initMenuSystem();
   initCounters();
   initLiveColomboHours();
@@ -419,6 +448,69 @@ function initTiltCards() {
 
     card.addEventListener("pointerleave", () => {
       card.style.transform = "";
+    });
+  });
+}
+
+/* ==========================================================================
+   4.5 Current Available Promotions (Filter, Copy Code, Claim to Reservation)
+   ========================================================================== */
+function initPromotions() {
+  const promoTabs = document.querySelectorAll("#promoTabs .promo-tab");
+  const promoCards = document.querySelectorAll("#promoGrid .promo-card");
+
+  promoTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      promoTabs.forEach((t) => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+
+      const cat = tab.dataset.promoCat;
+      promoCards.forEach((card) => {
+        const match = cat === "all" || card.dataset.promoCat === cat;
+        card.classList.toggle("is-hidden", !match);
+        if (match) {
+          card.style.animation = "none";
+          void card.offsetWidth;
+          card.style.animation = "cardPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) both";
+        }
+      });
+    });
+  });
+
+  // One-click Copy Promo Code with feedback
+  document.querySelectorAll(".copy-code-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const code = btn.dataset.copyCode;
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch {
+        // Fallback if clipboard blocked
+      }
+      const orig = btn.innerHTML;
+      btn.innerHTML = `✓ Copied <strong>${escapeHtml(code)}</strong>`;
+      btn.style.borderColor = "#22c55e";
+      setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.style.borderColor = "";
+      }, 1800);
+    });
+  });
+
+  // Claim Promo -> Opens Reservation Modal with Promo Pre-filled in Notes
+  document.querySelectorAll("[data-claim-promo]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const promoName = btn.dataset.claimPromo;
+      const reserveDialog = document.getElementById("reserveDialog");
+      const notesInput = document.querySelector('#reserveForm input[name="notes"]');
+      if (notesInput && promoName) {
+        notesInput.value = `Promo: ${promoName}`;
+      }
+      reserveDialog?.showModal();
     });
   });
 }
