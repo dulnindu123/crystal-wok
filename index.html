@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crystal Wok — Live Wok-Fired Chinese &amp; Asian Fusion | Colombo 08</title>
-  <meta name="description" content="Crystal Wok at 941 Maradana Road, Colombo 08. Rated 4.6★ on Google. Experience live open-kitchen Chinese & Asian fusion: Signature Basmati Fried Rice, Nasi Goreng, Cheese Kottu, Thai Tom Yum & Pasta. Open daily 11 AM – 11 PM." />
-  <meta name="theme-color" content="#09090b" />
+  <title>Crystal Wok 水晶锅 — Authentic Chinese Restaurant | Colombo 08</title>
+  <meta name="description" content="Crystal Wok (水晶锅) at 941 Maradana Road, Colombo 08. Rated 4.6★ on Google. Authentic Chinese wok-hei cuisine in a live open kitchen: Special Basmati Fried Rice, Mixed Chopsuey, Mongolian Rice, Sweet Corn Soup, Thai Tom Yum, Cheese Kottu & more. Open daily 11 AM – 11 PM." />
+  <meta name="theme-color" content="#0d0607" />
 
-  <!-- Fonts -->
+  <!-- Fonts: Editorial Serif + Chinese Calligraphy Serif + Clean UI Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Preload Hero LCP Image -->
   <link rel="preload" as="image" href="./assets/hero-wok.jpg" fetchpriority="high" />
@@ -18,21 +18,17 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Scroll Progress Flame Bar -->
+  <!-- Scroll Progress Imperial Gold Bar -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Cinematic Intro Preloader -->
+  <!-- Cinematic Chinese Intro Preloader -->
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader-inner">
       <div class="preloader-seal">
-        <svg viewBox="0 0 64 64" width="44" height="44" fill="none" aria-hidden="true">
-          <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" />
-          <path d="M16 36c3 9 11 13 16 13s13-4 16-13H16Z" stroke="currentColor" stroke-width="2" />
-          <path d="M26 28c0-4 3-5 3-9M34 28c0-5 4-6 4-11M41 29c0-3 2-4 2-7" stroke="#E8A849" stroke-width="2" stroke-linecap="round" />
-        </svg>
+        <span class="cn-chop large">水晶锅</span>
       </div>
       <div class="preloader-wordmark">CRYSTAL WOK</div>
-      <div class="preloader-sub">COLOMBO 08 · LIVE OPEN KITCHEN</div>
+      <div class="preloader-sub">AUTHENTIC CHINESE CUISINE · COLOMBO 08</div>
       <div class="preloader-bar"><span></span></div>
     </div>
   </div>
@@ -41,28 +37,27 @@
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Crystal Wok Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
-            <rect x="1" y="1" width="34" height="34" rx="10" stroke="url(#cwGrad)" stroke-width="1.5" />
-            <path d="M9 21c2 5.5 6 8 9 8s7-2.5 9-8H9Z" stroke="#FAF6F0" stroke-width="1.6" />
-            <path d="M15 16c0-2.5 2-3 2-6M20 16c0-3 2.5-3.5 2.5-7" stroke="#E8A849" stroke-width="1.6" stroke-linecap="round" />
-            <defs>
-              <linearGradient id="cwGrad" x1="0" y1="0" x2="36" y2="36">
-                <stop stop-color="#D92B2B" />
-                <stop offset="1" stop-color="#E8A849" />
-              </linearGradient>
-            </defs>
-          </svg>
+        <span class="brand-logo-wrap" id="brandLogoWrap">
+          <!-- Original logo slot (automatically displays assets/logo.png once uploaded) -->
+          <img
+            src="./assets/logo.png"
+            alt="Crystal Wok Original Logo"
+            class="brand-logo-img"
+            onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+          />
+          <span class="brand-mark-fallback" hidden aria-hidden="true">
+            <span class="cn-chop">水晶锅</span>
+          </span>
         </span>
         <span class="brand-text">
           <strong>Crystal Wok</strong>
-          <small>Colombo 08</small>
+          <small>水晶锅 · Chinese Restaurant</small>
         </span>
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#signatures">Signatures</a>
-        <a href="#menu">Full Menu</a>
+        <a href="#menu">Chinese Menu</a>
         <a href="#experience">Open Kitchen</a>
         <a href="#reviews">Reviews</a>
         <a href="#visit">Visit Us</a>
@@ -84,11 +79,11 @@
     <!-- Mobile Drawer -->
     <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
       <nav class="mobile-nav">
-        <a href="#signatures">Signature Dishes</a>
-        <a href="#menu">Full Menu</a>
-        <a href="#experience">Live Open Kitchen</a>
-        <a href="#reviews">Guest Reviews</a>
-        <a href="#visit">Location &amp; Hours</a>
+        <a href="#signatures">Signature Dishes · 招牌菜</a>
+        <a href="#menu">Full Chinese Menu · 菜单</a>
+        <a href="#experience">Live Open Kitchen · 明档厨房</a>
+        <a href="#reviews">Guest Reviews · 评价</a>
+        <a href="#visit">Location &amp; Hours · 地址</a>
       </nav>
       <div class="mobile-drawer-cta">
         <button type="button" class="btn btn-primary btn-block" data-open-reserve>Reserve a Table</button>
@@ -103,32 +98,61 @@
       <div class="hero-media">
         <img
           src="./assets/hero-wok.jpg"
-          alt="Chef tossing fiery wok-hei flames over fragrant basmati fried rice and seared prawns at Crystal Wok"
+          alt="Chinese wok chef tossing fiery wok-hei flames over fragrant basmati fried rice and seared prawns at Crystal Wok"
           class="hero-img"
           id="heroParallax"
           fetchpriority="high"
           decoding="async"
         />
         <div class="hero-scrim"></div>
+        <div class="cn-lattice-overlay" aria-hidden="true"></div>
         <canvas id="emberCanvas" class="ember-canvas" aria-hidden="true"></canvas>
+      </div>
+
+      <!-- Animated Glowing Chinese Silk Lanterns -->
+      <div class="lanterns-layer" aria-hidden="true">
+        <div class="lantern lantern-1">
+          <div class="lantern-cord"></div>
+          <div class="lantern-cap top"></div>
+          <div class="lantern-body">
+            <span>福</span>
+          </div>
+          <div class="lantern-cap bottom"></div>
+          <div class="lantern-tassel"></div>
+        </div>
+        <div class="lantern lantern-2">
+          <div class="lantern-cord"></div>
+          <div class="lantern-cap top"></div>
+          <div class="lantern-body">
+            <span>味</span>
+          </div>
+          <div class="lantern-cap bottom"></div>
+          <div class="lantern-tassel"></div>
+        </div>
       </div>
 
       <div class="container hero-content">
         <div class="hero-badge reveal-hero" style="--delay: 0.1s">
           <span class="live-pulse" aria-hidden="true"></span>
           <span id="heroOpenStatus">Open Daily · 11:00 AM – 11:00 PM</span>
-          <span class="sep">·</span>
+          <span class="sep">✦</span>
           <span>941 Maradana Rd, Colombo 08</span>
         </div>
 
+        <div class="hero-cn-kicker reveal-hero" style="--delay: 0.14s">
+          <span class="cn-text">正宗中华锅气</span>
+          <span class="cn-rule"></span>
+          <span>AUTHENTIC CHINESE RESTAURANT</span>
+        </div>
+
         <h1 class="hero-title">
-          <span class="line-wrap"><span class="line reveal-line" style="--delay: 0.18s">Where Flame Meets</span></span>
-          <span class="line-wrap"><span class="line reveal-line italic-gold" style="--delay: 0.30s">Wok-Hei Craft.</span></span>
+          <span class="line-wrap"><span class="line reveal-line" style="--delay: 0.18s">Mastery of Fire &amp;</span></span>
+          <span class="line-wrap"><span class="line reveal-line italic-gold" style="--delay: 0.30s">Chinese Wok-Hei.</span></span>
         </h1>
 
         <p class="hero-lead reveal-hero" style="--delay: 0.42s">
-          Watch every dish come alive in our <strong>live open kitchen</strong> in the heart of Colombo 08.
-          From smoky Basmati Fried Rice and sizzling Cheese Kottu to vibrant Thai Tom Yum &amp; creamy artisan pastas — bold portions, unforgettable flavor.
+          Step into <strong>Crystal Wok (水晶锅)</strong> in the heart of Colombo 08 and watch our chefs ignite the seasoned wok in our <strong>live open kitchen</strong>.
+          From fragrant Basmati Fried Rice, Mixed Chopsuey, and Mongolian Rice to Sweet Corn Soup, Devilled Chicken, and Colombo's favorite Cheese Kottu.
         </p>
 
         <div class="hero-ctas reveal-hero" style="--delay: 0.54s">
@@ -137,7 +161,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
           </a>
           <button type="button" class="btn btn-glass btn-lg magnetic" data-open-reserve>
-            Book a Table
+            Reserve a Table
           </button>
           <a href="#menu" class="btn btn-text">
             Explore Menu <span aria-hidden="true">↓</span>
@@ -154,15 +178,15 @@
           </div>
           <div class="trust-divider"></div>
           <div class="trust-card">
-            <div class="trust-icon" aria-hidden="true">🔥</div>
+            <div class="trust-icon" aria-hidden="true">🏮</div>
             <div>
-              <strong>Live Open Kitchen</strong>
-              <span>Cooked fresh to order</span>
+              <strong>Live Chinese Kitchen</strong>
+              <span>Wok-tossed fresh to order</span>
             </div>
           </div>
           <div class="trust-divider"></div>
           <div class="trust-card">
-            <div class="trust-icon" aria-hidden="true">🌿</div>
+            <div class="trust-icon" aria-hidden="true">🥢</div>
             <div>
               <strong>Rs. 1,000 – 2,000</strong>
               <span>All-You-Can-Eat &amp; Vegan Options</span>
@@ -177,39 +201,39 @@
       </a>
     </section>
 
-    <!-- KINETIC MARQUEE RIBBON -->
+    <!-- KINETIC CHINESE MARQUEE RIBBON -->
     <div class="marquee-band" aria-hidden="true">
       <div class="marquee-track">
-        <span>LIVE OPEN KITCHEN</span><span class="dot">✦</span>
-        <span>CRYSTAL BASMATI SPECIAL</span><span class="dot">✦</span>
-        <span>CHEESE CHICKEN KOTTU</span><span class="dot">✦</span>
-        <span>THAI TOM YUM SOUP</span><span class="dot">✦</span>
-        <span>4.6★ GOOGLE RATED</span><span class="dot">✦</span>
-        <span>NASI GORENG</span><span class="dot">✦</span>
-        <span>VEGAN OPTIONS AVAILABLE</span><span class="dot">✦</span>
-        <span>OPEN UNTIL 11 PM DAILY</span><span class="dot">✦</span>
+        <span>水晶锅 CRYSTAL WOK</span><span class="dot">❖</span>
+        <span>AUTHENTIC CHINESE WOK-HEI</span><span class="dot">❖</span>
+        <span>LIVE OPEN KITCHEN</span><span class="dot">❖</span>
+        <span>BASMATI SPECIAL FRIED RICE</span><span class="dot">❖</span>
+        <span>MIXED CHOPSUEY &amp; MONGOLIAN</span><span class="dot">❖</span>
+        <span>4.6★ GOOGLE RATED</span><span class="dot">❖</span>
+        <span>THAI TOM YUM &amp; SWEET CORN SOUP</span><span class="dot">❖</span>
+        <span>CHEESE KOTTU &amp; VEGAN OPTIONS</span><span class="dot">❖</span>
         <!-- Duplicate for seamless loop -->
-        <span>LIVE OPEN KITCHEN</span><span class="dot">✦</span>
-        <span>CRYSTAL BASMATI SPECIAL</span><span class="dot">✦</span>
-        <span>CHEESE CHICKEN KOTTU</span><span class="dot">✦</span>
-        <span>THAI TOM YUM SOUP</span><span class="dot">✦</span>
-        <span>4.6★ GOOGLE RATED</span><span class="dot">✦</span>
-        <span>NASI GORENG</span><span class="dot">✦</span>
-        <span>VEGAN OPTIONS AVAILABLE</span><span class="dot">✦</span>
-        <span>OPEN UNTIL 11 PM DAILY</span><span class="dot">✦</span>
+        <span>水晶锅 CRYSTAL WOK</span><span class="dot">❖</span>
+        <span>AUTHENTIC CHINESE WOK-HEI</span><span class="dot">❖</span>
+        <span>LIVE OPEN KITCHEN</span><span class="dot">❖</span>
+        <span>BASMATI SPECIAL FRIED RICE</span><span class="dot">❖</span>
+        <span>MIXED CHOPSUEY &amp; MONGOLIAN</span><span class="dot">❖</span>
+        <span>4.6★ GOOGLE RATED</span><span class="dot">❖</span>
+        <span>THAI TOM YUM &amp; SWEET CORN SOUP</span><span class="dot">❖</span>
+        <span>CHEESE KOTTU &amp; VEGAN OPTIONS</span><span class="dot">❖</span>
       </div>
     </div>
 
-    <!-- SIGNATURE DISHES SHOWCASE (3D Tilt + Spotlight Cards) -->
+    <!-- SIGNATURE DISHES SHOWCASE -->
     <section class="section signatures" id="signatures">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="eyebrow">Chef's Hall of Fame</span>
-            <h2 class="section-title">Colombo 08's Most <span class="italic-gold">Craved</span> Bowls</h2>
+            <span class="eyebrow"><span class="cn-inline">招牌菜</span> · Chef's Signatures</span>
+            <h2 class="section-title">Colombo 08's Most <span class="italic-gold">Craved</span> Wok Bowls</h2>
           </div>
           <p class="section-desc">
-            Generous, wok-fired plates crafted with fragrant long-grain basmati, Sri Lankan spices, and silky house sauces. Tap any dish for full details or instant ordering.
+            Generous, flame-kissed Chinese &amp; Asian classics crafted over blazing carbon-steel woks. Tap any dish for full details or instant Uber Eats ordering.
           </p>
         </div>
 
@@ -228,6 +252,25 @@
               <p>Wok-seared spiced rice tossed with tender chicken, chili paste, caramelized shallots, crowned with a golden sunny-side egg &amp; crisp prawn crackers.</p>
               <div class="sig-footer">
                 <span class="meta-chip">🌶️ Medium Spice</span>
+                <span class="link-arrow">Inspect Dish →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="sig-card tilt-card reveal" data-dish-id="tom-yum">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="sig-img-wrap">
+              <img src="./assets/dish-tom-yum.jpg" alt="Steaming Thai Tom Yum Prawn Soup in crimson ceramic bowl" loading="lazy" />
+              <span class="dish-tag tag-red">🏮 Signature Red Bowl</span>
+            </div>
+            <div class="sig-body">
+              <div class="sig-top">
+                <h3>Thai Tom Yum Soup</h3>
+                <span class="price-pill">LKR 1,287</span>
+              </div>
+              <p>Served piping hot in our signature crimson bowl — aromatic hot-and-sour broth infused with lemongrass, kaffir lime, chili oil, and plump tiger prawns.</p>
+              <div class="sig-footer">
+                <span class="meta-chip">🦐 Fresh Prawns</span>
                 <span class="link-arrow">Inspect Dish →</span>
               </div>
             </div>
@@ -252,30 +295,11 @@
             </div>
           </article>
 
-          <article class="sig-card tilt-card reveal" data-dish-id="tom-yum">
-            <div class="card-spotlight" aria-hidden="true"></div>
-            <div class="sig-img-wrap">
-              <img src="./assets/dish-tom-yum.jpg" alt="Steaming Thai Tom Yum Prawn Soup in crimson bowl" loading="lazy" />
-              <span class="dish-tag tag-gold">Signature Bowl</span>
-            </div>
-            <div class="sig-body">
-              <div class="sig-top">
-                <h3>Thai Tom Yum Soup</h3>
-                <span class="price-pill">LKR 1,287</span>
-              </div>
-              <p>Aromatic hot-and-sour broth infused with bruised lemongrass, kaffir lime leaves, galangal, chili oil, and plump tiger prawns served piping hot.</p>
-              <div class="sig-footer">
-                <span class="meta-chip">🦐 Fresh Prawns</span>
-                <span class="link-arrow">Inspect Dish →</span>
-              </div>
-            </div>
-          </article>
-
           <article class="sig-card tilt-card reveal" data-dish-id="cream-pasta">
             <div class="card-spotlight" aria-hidden="true"></div>
             <div class="sig-img-wrap">
               <img src="./assets/dish-pasta.jpg" alt="Creamy Chicken & Garlic Pasta in matte charcoal bowl" loading="lazy" />
-              <span class="dish-tag tag-dark">Fusion Favorite</span>
+              <span class="dish-tag tag-gold">House Fusion</span>
             </div>
             <div class="sig-body">
               <div class="sig-top">
@@ -293,14 +317,19 @@
       </div>
     </section>
 
+    <!-- CHINESE IMPERIAL DIVIDER -->
+    <div class="cn-divider" aria-hidden="true">
+      <span></span><i>❖</i><span></span>
+    </div>
+
     <!-- INTERACTIVE FULL MENU SECTION -->
     <section class="section menu-section" id="menu">
       <div class="container">
         <div class="section-head center reveal">
-          <span class="eyebrow">Curated Menu · LKR Pricing</span>
-          <h2 class="section-title">Explore the <span class="italic-gold">Wok &amp; Grill</span></h2>
+          <span class="eyebrow"><span class="cn-inline">御膳菜单</span> · Full Menu · LKR Pricing</span>
+          <h2 class="section-title">Explore the <span class="italic-gold">Chinese Wok</span> &amp; Grill</h2>
           <p class="section-desc">
-            From iconic Chinese rice &amp; chopsuey to Sri Lankan kottu, comforting soups, pastas, and hearty mains. Vegan-friendly preparations available on request.
+            From iconic Chinese fried rice, chopsuey, and Mongolian platters to comforting soups, Sri Lankan kottu, pastas, and sizzling mains. Vegan options available.
           </p>
         </div>
 
@@ -309,16 +338,16 @@
           <div class="filter-tabs" role="tablist" aria-label="Menu Categories" id="menuTabs">
             <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
             <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-cat="all">All Dishes</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="rice">Wok Rice</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="rice">Chinese Rice</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="soups">Soups &amp; Devilled</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="kottu">Kottu &amp; Noodles</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="pasta">Pasta</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="soups">Soups &amp; Starters</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="mains">Chef's Mains</button>
           </div>
 
           <div class="menu-search-wrap">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="search" id="menuSearch" placeholder="Search fried rice, kottu, prawns, vegan..." aria-label="Search menu items" />
+            <input type="search" id="menuSearch" placeholder="Search fried rice, chopsuey, kottu, vegan..." aria-label="Search menu items" />
           </div>
         </div>
 
@@ -337,49 +366,49 @@
       </div>
     </section>
 
-    <!-- LIVE OPEN KITCHEN & STORY EXPERIENCE -->
+    <!-- LIVE OPEN KITCHEN & CHINESE HERITAGE EXPERIENCE -->
     <section class="section experience" id="experience">
       <div class="container exp-grid">
         <div class="exp-media reveal">
-          <div class="exp-img-frame">
-            <img src="./assets/open-kitchen.jpg" alt="Crystal Wok warm dining room and live open wok kitchen in Colombo 08" loading="lazy" />
+          <div class="exp-img-frame cn-corner-frame">
+            <img src="./assets/open-kitchen.jpg" alt="Crystal Wok warm Chinese dining room and live open wok kitchen in Colombo 08" loading="lazy" />
           </div>
           <div class="exp-floating-card">
-            <span class="exp-badge-num">100%</span>
+            <span class="cn-chop">明档</span>
             <div>
-              <strong>Live Open Kitchen</strong>
-              <span>Watch your meal tossed in real time</span>
+              <strong>100% Live Open Kitchen</strong>
+              <span>Watch your Chinese wok dish tossed live</span>
             </div>
           </div>
         </div>
 
         <div class="exp-content reveal">
-          <span class="eyebrow">The Crystal Wok Experience</span>
-          <h2 class="section-title">Theater of Fire, <span class="italic-gold">Warmth of Colombo</span></h2>
+          <span class="eyebrow"><span class="cn-inline">明档厨房</span> · The Crystal Wok Heritage</span>
+          <h2 class="section-title">Chinese Wok Theater, <span class="italic-gold">Colombo Warmth</span></h2>
           <p class="exp-lead">
-            Tucked along Maradana Road near Nalanda College, Crystal Wok isn't just a meal — it's an intimate, flame-kissed dining ritual. Our open kitchen lets you hear the sizzle, smell the toasted garlic and chili, and watch our chefs craft every plate fresh to order.
+            Tucked along Maradana Road near Nalanda College, Crystal Wok pairs traditional Chinese ink-art ambiance and dark ebony tables with the unmistakable energy of a live open kitchen — hear the sizzle, smell toasted garlic and soy, and watch every bowl crafted fresh to order.
           </p>
 
           <ul class="exp-pillars">
             <li>
-              <span class="pillar-num">01</span>
+              <span class="pillar-num">壹</span>
               <div>
-                <strong>Generous, Honest Portions</strong>
-                <p>Built for sharing with friends, late-night cravings, and hearty family dinners between Rs. 1,000–2,000.</p>
+                <strong>Authentic Wok-Hei &amp; Generous Portions</strong>
+                <p>High-flame Chinese cooking built for sharing with friends, family dinners, and late-night cravings between Rs. 1,000–2,000.</p>
               </div>
             </li>
             <li>
-              <span class="pillar-num">02</span>
+              <span class="pillar-num">贰</span>
               <div>
                 <strong>All-You-Can-Eat &amp; Vegan Friendly</strong>
-                <p>Whether you're feasting on mixed chopsuey or looking for plant-based wok stir-fries and pastas, everyone eats well.</p>
+                <p>Whether you're feasting on mixed chopsuey and basmati rice or choosing plant-based wok stir-fries and pastas, everyone eats well.</p>
               </div>
             </li>
             <li>
-              <span class="pillar-num">03</span>
+              <span class="pillar-num">叁</span>
               <div>
-                <strong>Genuine Late-Night Hospitality</strong>
-                <p>Open every single day from 11:00 AM right through 11:00 PM with friendly service that guests rave about.</p>
+                <strong>Warm Late-Night Hospitality</strong>
+                <p>Open every single day from 11:00 AM right through 11:00 PM with attentive service that Colombo diners consistently praise.</p>
               </div>
             </li>
           </ul>
@@ -406,14 +435,14 @@
     <section class="section reviews" id="reviews">
       <div class="container">
         <div class="section-head center reveal">
-          <span class="eyebrow">4.6 ★ Across 289 Google Reviews</span>
+          <span class="eyebrow"><span class="cn-inline">顾客好评</span> · 4.6 ★ Across 289 Google Reviews</span>
           <h2 class="section-title">Loved by <span class="italic-gold">Colombo Diners</span></h2>
         </div>
 
         <div class="reviews-grid">
           <blockquote class="review-card reveal">
             <div class="review-stars">★★★★★</div>
-            <p>"The Nasi Goreng and Crystal Basmati Special Fried Rice are unbeatable for the price. Huge portions, smoky wok flavor, and you can actually watch the chefs cook in the open kitchen!"</p>
+            <p>"The Nasi Goreng and Crystal Basmati Special Fried Rice are unbeatable for the price. Huge portions, smoky Chinese wok flavor, and you can actually watch the chefs cook in the open kitchen!"</p>
             <footer>
               <div class="avatar">DK</div>
               <div>
@@ -453,9 +482,9 @@
     <!-- VISIT US & CONVERSION HUB -->
     <section class="section visit" id="visit">
       <div class="container">
-        <div class="visit-card reveal">
+        <div class="visit-card cn-corner-frame reveal">
           <div class="visit-info">
-            <span class="eyebrow">Find Us in Colombo 08</span>
+            <span class="eyebrow"><span class="cn-inline">欢迎光临</span> · Find Us in Colombo 08</span>
             <h2 class="section-title">Dine In, Takeaway, or <span class="italic-gold">Delivered Hot</span></h2>
             <p class="visit-sub">Conveniently situated on Maradana Road right near Nalanda College &amp; Ward Place.</p>
 
@@ -511,7 +540,7 @@
               ></iframe>
             </div>
             <div class="visit-promo-strip">
-              <span>🎉 Planning a group dinner or office lunch?</span>
+              <span>🏮 Planning a family feast or office lunch?</span>
               <button type="button" class="text-btn" data-open-reserve>Book ahead →</button>
             </div>
           </div>
@@ -524,8 +553,17 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <strong>Crystal Wok</strong>
-        <p>Live Wok-Fired Chinese &amp; Asian Fusion · 941 Maradana Road, Colombo 08.</p>
+        <div class="footer-brand-row">
+          <img
+            src="./assets/logo.png"
+            alt="Crystal Wok Logo"
+            class="footer-logo-img"
+            onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+          />
+          <span class="cn-chop" hidden aria-hidden="true">水晶锅</span>
+          <strong>Crystal Wok</strong>
+        </div>
+        <p>Authentic Chinese Restaurant · Live Open Kitchen · 941 Maradana Road, Colombo 08.</p>
       </div>
       <div class="footer-links">
         <a href="https://www.ubereats.com/lk/store/crystal-wok-colombo-08/8rgObPdqW0CdvBkffuT6Vw" target="_blank" rel="noopener noreferrer">Uber Eats</a>
@@ -535,15 +573,15 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© <span id="yearNow">2026</span> Crystal Wok Colombo 08. All rights reserved.</span>
-      <span>Crafted with wok-hei passion.</span>
+      <span>© <span id="yearNow">2026</span> Crystal Wok 水晶锅 · Colombo 08. All rights reserved.</span>
+      <span>Crafted with authentic Chinese wok-hei passion.</span>
     </div>
   </footer>
 
   <!-- FLOATING STICKY CONVERSION BAR -->
   <aside class="sticky-cta" id="stickyCta" aria-label="Quick Actions">
     <div class="sticky-cta-inner">
-      <span class="sticky-label">🔥 Hungry? Crystal Wok is ready.</span>
+      <span class="sticky-label">🏮 Hungry? Crystal Wok is firing up the wok.</span>
       <div class="sticky-btns">
         <button type="button" class="btn btn-glass btn-sm" data-open-reserve>Reserve Table</button>
         <a href="https://www.ubereats.com/lk/store/crystal-wok-colombo-08/8rgObPdqW0CdvBkffuT6Vw" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Order Uber Eats ↗</a>
@@ -556,7 +594,7 @@
     <div class="dialog-box">
       <button type="button" class="dialog-close" data-close-dialog aria-label="Close reservation modal">✕</button>
       <div id="reserveFormView">
-        <span class="eyebrow">Instant Table Request</span>
+        <span class="eyebrow"><span class="cn-inline">在线预订</span> · Instant Table Request</span>
         <h3 id="reserveTitle">Reserve at Crystal Wok</h3>
         <p class="dialog-sub">941 Maradana Road, Colombo 08 · Open Daily 11 AM – 11 PM</p>
 
