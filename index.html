@@ -12,7 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Preload Hero LCP Image -->
+  <!-- Favicon & Preload Hero LCP Image -->
+  <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
   <link rel="preload" as="image" href="./assets/hero-wok.jpg" fetchpriority="high" />
 
   <link rel="stylesheet" href="./styles.css" />
@@ -25,10 +26,10 @@
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader-inner">
       <div class="preloader-seal">
-        <span class="cn-chop large">水晶锅</span>
+        <img src="./assets/logo.jpg" alt="Crystal Wok Logo" class="preloader-logo-img" />
       </div>
       <div class="preloader-wordmark">CRYSTAL WOK</div>
-      <div class="preloader-sub">AUTHENTIC CHINESE CUISINE · COLOMBO 08</div>
+      <div class="preloader-sub">A FESTIVAL OF TASTE · COLOMBO 08</div>
       <div class="preloader-bar"><span></span></div>
     </div>
   </div>
@@ -38,20 +39,15 @@
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Crystal Wok Home">
         <span class="brand-logo-wrap" id="brandLogoWrap">
-          <!-- Original logo slot (automatically displays assets/logo.png once uploaded) -->
           <img
-            src="./assets/logo.png"
-            alt="Crystal Wok Original Logo"
+            src="./assets/logo.jpg"
+            alt="Crystal Wok — A Festival of Taste"
             class="brand-logo-img"
-            onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
           />
-          <span class="brand-mark-fallback" hidden aria-hidden="true">
-            <span class="cn-chop">水晶锅</span>
-          </span>
         </span>
         <span class="brand-text">
           <strong>Crystal Wok</strong>
-          <small>水晶锅 · Chinese Restaurant</small>
+          <small>A Festival of Taste · 水晶锅</small>
         </span>
       </a>
 
@@ -555,15 +551,13 @@
       <div class="footer-brand">
         <div class="footer-brand-row">
           <img
-            src="./assets/logo.png"
-            alt="Crystal Wok Logo"
+            src="./assets/logo.jpg"
+            alt="Crystal Wok — A Festival of Taste"
             class="footer-logo-img"
-            onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
           />
-          <span class="cn-chop" hidden aria-hidden="true">水晶锅</span>
           <strong>Crystal Wok</strong>
         </div>
-        <p>Authentic Chinese Restaurant · Live Open Kitchen · 941 Maradana Road, Colombo 08.</p>
+        <p>A Festival of Taste · Authentic Chinese Restaurant · 941 Maradana Road, Colombo 08.</p>
       </div>
       <div class="footer-links">
         <a href="https://www.ubereats.com/lk/store/crystal-wok-colombo-08/8rgObPdqW0CdvBkffuT6Vw" target="_blank" rel="noopener noreferrer">Uber Eats</a>
