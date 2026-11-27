@@ -247,6 +247,8 @@ button {
 }
 
 .logo-mask-circle {
+  position: relative;
+  overflow: hidden;
   width: 186px;
   height: 186px;
   border-radius: 50%;
@@ -258,6 +260,19 @@ button {
   clip-path: circle(0% at 50% 50%);
   transform: scale(0.84) rotate(-8deg);
   animation: irisLogoUnveil 1.45s var(--ease-out-expo) 1.85s forwards;
+}
+
+.logo-sheen {
+  position: absolute;
+  inset: -25%;
+  background: linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, 0.78) 50%, transparent 64%);
+  transform: translateX(-140%);
+  animation: sheenSweep 1.2s var(--ease-out-expo) 3.15s forwards;
+  pointer-events: none;
+}
+
+@keyframes sheenSweep {
+  to { transform: translateX(150%); }
 }
 
 .preloader-real-logo {
