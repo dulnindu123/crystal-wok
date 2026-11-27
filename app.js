@@ -232,17 +232,47 @@ const MENU_ITEMS = [
 ];
 
 /* ==========================================================================
-   1. Preloader & Ready State
+   1. 5.5-Second Choreographed Noodle-to-Logo Preloader & Ready State
    ========================================================================== */
 window.addEventListener("DOMContentLoaded", () => {
   const preloader = document.getElementById("preloader");
+  const statusEl = document.getElementById("preloaderStatus");
+  const skipBtn = document.getElementById("skipIntroBtn");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let finished = false;
+  const timers = [];
+
   const finishPreloader = () => {
+    if (finished) return;
+    finished = true;
+    timers.forEach((t) => clearTimeout(t));
     document.body.classList.add("is-ready");
     if (preloader) preloader.classList.add("is-done");
   };
 
-  // Smooth noodle-logo reveal before sweeping into the page
-  setTimeout(finishPreloader, 1450);
+  if (reducedMotion || !preloader) {
+    finishPreloader();
+  } else {
+    const stages = [
+      { at: 1100, text: "Tossing Silky Red Noodles..." },
+      { at: 2300, text: "Garnishing with Fresh Herbs..." },
+      { at: 3500, text: "Sealing the Crystal Wok Emblem..." },
+      { at: 4600, text: "Welcome — A Festival of Taste!" }
+    ];
+
+    stages.forEach((s) => {
+      timers.push(
+        setTimeout(() => {
+          if (statusEl && !finished) statusEl.textContent = s.text;
+        }, s.at)
+      );
+    });
+
+    // Complete after 5.6 seconds
+    timers.push(setTimeout(finishPreloader, 5600));
+    skipBtn?.addEventListener("click", finishPreloader);
+  }
 
   initScrollEffects();
   initEmberCanvas();
